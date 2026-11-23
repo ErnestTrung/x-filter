@@ -146,6 +146,25 @@ public final class FilterSettingsActivity extends Activity {
             p.setDialogMessage(hint);
             p.getEditText().setInputType(inputType);
             parent.addPreference(p);
+            // Show the current value; getText() is loaded once the preference is attached.
+            p.setSummary(describe(key, p.getText()));
+            p.setOnPreferenceChangeListener((pref, value) -> {
+                pref.setSummary(describe(key, (String) value));
+                return true;
+            });
+        }
+
+        /** Lines joined with ", "; empty or 0 reads as Off (All for languages). */
+        static String describe(String key, String value) {
+            StringBuilder out = new StringBuilder();
+            for (String line : (value == null ? "" : value).split("\n")) {
+                if (line.trim().isEmpty()) continue;
+                if (out.length() > 0) out.append(", ");
+                out.append(line.trim());
+            }
+            String text = out.toString();
+            if (text.isEmpty() || text.equals("0")) return LANGUAGES.equals(key) ? "All" : "Off";
+            return text;
         }
     }
 }
