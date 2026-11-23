@@ -4,7 +4,12 @@ Morphe patches for X (Twitter) that filter timeline posts by type, author, media
 
 ## Usage
 
-1. Add this repo as a patch source in Morphe Manager, or build the `.mpp` locally (see below).
+1. Add this repo as a patch source in Morphe Manager (button below, or the URL `https://github.com/ErnestTrung/x-filter`), or build the `.mpp` locally (see below).
+
+   <a href="https://morphe.software/add-source?github=ErnestTrung/x-filter">
+     <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+   </a>
+
 2. Patch the X APKM from APKMirror (tested: `12.19.1-release.0`).
 3. Open the **X Filters** launcher icon to set filters. Changes apply to timeline pages loaded after the change, so pull to refresh.
 

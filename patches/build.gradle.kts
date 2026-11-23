@@ -16,10 +16,10 @@ patches {
     about {
         name = "X Filter Patches"
         description = "Post filters for X"
-        source = "na"
-        author = "na"
+        source = "git@github.com:ErnestTrung/x-filter.git"
+        author = "ErnestTrung"
         contact = "na"
-        website = "na"
+        website = "https://github.com/ErnestTrung/x-filter"
         license = "GPLv3"
     }
 }
