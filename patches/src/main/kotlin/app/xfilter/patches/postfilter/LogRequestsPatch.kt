@@ -29,11 +29,12 @@ internal object VariablesJsonFingerprint : Fingerprint(
     filters = listOf(string("customScalarAdapters")),
 )
 
-// Temporary: for finding request-side topic parameters. Delete with RequestLog.java once done.
+// Debugging aid for request-side parameters. Delete with RequestLog.java once no longer needed.
 @Suppress("unused")
 val logRequestsPatch = patch(
     name = "Log requests",
-    description = "Debug: logs every API request URL and GraphQL query variables to logcat (tag XFilter).",
+    description = "For debugging only, don't include it for normal use. Logs every API request URL and " +
+        "GraphQL query variables to logcat (tag XFilter), which can contain personal data such as searches.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_X)

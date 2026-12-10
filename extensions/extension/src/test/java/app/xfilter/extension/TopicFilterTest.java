@@ -7,6 +7,7 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashSet;
@@ -43,6 +44,15 @@ public class TopicFilterTest {
     @Test
     public void onlyTopicSendsJustThatTopicAndWinsOverHidden() {
         assertEquals(Collections.singletonList(id("NBA")), TopicFilter.idsFor(id("NBA"), ids("Sports")));
+    }
+
+    @Test
+    public void videoToggleIsKeptAsThePickerSetIt() {
+        String v = TopicFilter.VIDEOS;
+        // Picker unused (no ids in the bundle): videos on, as in the picker's default.
+        assertEquals(Arrays.asList("1", v), TopicFilter.withVideoToggle(new ArrayList<>(Collections.singletonList("1")), null));
+        assertEquals(Arrays.asList("1", v), TopicFilter.withVideoToggle(new ArrayList<>(Collections.singletonList("1")), Arrays.asList("2", v)));
+        assertEquals(Collections.singletonList("1"), TopicFilter.withVideoToggle(new ArrayList<>(Collections.singletonList("1")), Collections.singletonList("2")));
     }
 
     @Test

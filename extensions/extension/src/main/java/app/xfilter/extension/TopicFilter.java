@@ -25,6 +25,9 @@ public final class TopicFilter {
     // home_timeline_arg_timeline_type of For You; Following is 34 or 76.
     private static final int FOR_YOU = 17;
     private static final int MAX_TOPIC_FEED_IDS = 6;
+    // The picker's video toggle, sent as this topic id while on. X treats it like a topic: with it
+    // off, videos still show.
+    static final String VIDEOS = "42";
 
     /** Id to name, sorted by name. */
     static final Map<String, String> NAMES = new LinkedHashMap<>();
@@ -39,11 +42,17 @@ public final class TopicFilter {
             if (args.getInt("home_timeline_arg_timeline_type", FOR_YOU) != FOR_YOU) return picked;
             Map<String, ?> prefs = PostFilter.loadPrefs();
             ArrayList<String> ids = idsFor((String) prefs.get(ONLY_TOPIC), (Set<String>) prefs.get(HIDDEN_TOPICS));
-            return ids == null ? picked : ids;
+            return ids == null ? picked : withVideoToggle(ids, picked);
         } catch (Throwable t) {
             Log.e(PostFilter.TAG, "topic filter failed", t);
             return picked;
         }
+    }
+
+    /** Adds the picker's video toggle to ids: on unless the picker is in use without it. */
+    static ArrayList<String> withVideoToggle(ArrayList<String> ids, List<String> picked) {
+        if (picked == null || picked.contains(VIDEOS)) ids.add(VIDEOS);
+        return ids;
     }
 
     /** The ids to send, or null to keep the picker's. */
