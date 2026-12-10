@@ -35,7 +35,7 @@ import java.util.regex.Pattern;
 @SuppressWarnings("unused")
 public final class PostFilter {
     static final String PREFS = "xfilter";
-    private static final String TAG = "XFilter";
+    static final String TAG = "XFilter";
     private static final byte[] GRAPHQL_PREFIX = "{\"data\":{".getBytes(StandardCharsets.US_ASCII);
     private static final Set<String> ENTRY_ARRAYS = new HashSet<>(Arrays.asList("entries", "moduleItems", "items"));
 

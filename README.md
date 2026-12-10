@@ -41,7 +41,7 @@ Text rules match the post text as shown in the app: the leading `@reply` handles
 
 One hook at the start of Jackson's `createParser(InputStream)`, the point every API response passes through (the same point Piko's "Log server response" patch uses). GraphQL timeline responses are parsed with `org.json`, matching entries are removed, and the JSON is handed back to the app. Other responses are passed through unbuffered. On any error the original response is used.
 
-Debug: `adb logcat -s XFilter` prints the response root and the number of removed entries.
+Debug: `adb logcat -s XFilter` prints the response root and the number of removed entries. The "Log requests" patch (off by default) also prints every API request URL.
 
 <!-- PATCHES_START EXPANDED -->
 > **[v1.0.0-dev.1](https://github.com/ErnestTrung/x-filter/releases/tag/v1.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patches** across **1 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
