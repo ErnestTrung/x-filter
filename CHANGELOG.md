@@ -1,3 +1,9 @@
+## [1.1.0-dev.2](https://github.com/ErnestTrung/x-filter/compare/v1.1.0-dev.1...v1.1.0-dev.2) (2026-12-10)
+
+### ✨ New Features
+
+* topic filter test ([796c5e7](https://github.com/ErnestTrung/x-filter/commit/796c5e7cddd68043b91f780477954ac80e10c9d4))
+
 ## [1.1.0-dev.1](https://github.com/ErnestTrung/x-filter/compare/v1.0.0...v1.1.0-dev.1) (2026-12-10)
 
 ### ✨ New Features
