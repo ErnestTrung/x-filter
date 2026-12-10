@@ -44,11 +44,11 @@ One hook at the start of Jackson's `createParser(InputStream)`, the point every 
 Debug: `adb logcat -s XFilter` prints the response root and the number of removed entries. The "Log requests" patch (off by default) also prints every API request URL and the variables of every GraphQL query.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.0.0](https://github.com/ErnestTrung/x-filter/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patches** across **1 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.1.0-dev.1](https://github.com/ErnestTrung/x-filter/releases/tag/v1.1.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**2 patches** across **1 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
-| 1 | [**X**](PATCHES.md#x-comtwitterandroid) | 1 | `12.19.1-release.0` | [`com.twitter.android`](https://play.google.com/store/apps/details?id=com.twitter.android) |
+| 1 | [**X**](PATCHES.md#x-comtwitterandroid) | 2 | `12.19.1-release.0` | [`com.twitter.android`](https://play.google.com/store/apps/details?id=com.twitter.android) |
 <!-- PATCHES_END -->
 
 ## Building
