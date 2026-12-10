@@ -95,7 +95,7 @@ public final class PostFilter {
         return out.toByteArray();
     }
 
-    private static Map<String, ?> loadPrefs() throws Exception {
+    static Map<String, ?> loadPrefs() throws Exception {
         Context ctx = (Context) Class.forName("android.app.ActivityThread")
                 .getMethod("currentApplication").invoke(null);
         return ctx == null ? Collections.<String, Object>emptyMap()

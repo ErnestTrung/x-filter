@@ -37,9 +37,20 @@ x86_64 emulators: X ships no x86 native libraries, so install with `adb install 
 
 Text rules match the post text as shown in the app: the leading `@reply` handles and trailing media links are excluded. In Replies, only replies are filtered, never the opened post or its parents.
 
+**For You topics** ("Topic filters" patch). X drops these posts on its side, so pages are refilled. They replace the selection of X's built-in topic picker.
+
+| Filter | Effect |
+|---|---|
+| Hidden topics | hides posts whose topics are all hidden; a topic's subtopics are hidden with it (Sports hides NBA). Hiding a subtopic also hides posts tagged only with its parent (NBA hides Basketball-only posts). Posts without a topic are kept. |
+| Only topic | shows only posts of that topic and its subtopics; posts without a topic are dropped. Takes precedence over Hidden topics. |
+
+Topics are tagged by X's models. The topic list and subtopics come from [xai-org/x-algorithm](https://github.com/xai-org/x-algorithm) and may differ from what X runs.
+
 ## How it works
 
 One hook at the start of Jackson's `createParser(InputStream)`, the point every API response passes through (the same point Piko's "Log server response" patch uses). GraphQL timeline responses are parsed with `org.json`, matching entries are removed, and the JSON is handed back to the app. Other responses are passed through unbuffered. On any error the original response is used.
+
+Topic filters hook the home timeline's request params, where the app turns the topic picker's selection into the `topic_ids` variable of every For You request.
 
 Debug: `adb logcat -s XFilter` prints the response root and the number of removed entries. The "Log requests" patch (off by default) also prints every API request URL and the variables of every GraphQL query.
 
