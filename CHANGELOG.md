@@ -1,3 +1,9 @@
+## [1.2.0-dev.1](https://github.com/ErnestTrung/x-filter/compare/v1.1.0...v1.2.0-dev.1) (2026-12-11)
+
+### ✨ New Features
+
+* Added 12.48.1 Support ([9f3e918](https://github.com/ErnestTrung/x-filter/commit/9f3e918a2f18e5aac36e50499cb6ecab803c5b25))
+
 ## [1.1.0](https://github.com/ErnestTrung/x-filter/compare/v1.0.0...v1.1.0) (2026-12-10)
 
 ### ✨ New Features
