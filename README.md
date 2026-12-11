@@ -54,7 +54,7 @@ Topics are tagged by X's models. The topic list and subtopics come from [xai-org
 
 12.48.1 (the new app only, with no Jackson): an OkHttp interceptor, added to every `OkHttpClient` when it is built, does the same for `/graphql/` responses. The scope (Home, Search, Replies, Lists) comes from the operation name at the end of the URL. The field names differ from 12.19.1's and both are read.
 
-Topic filters hook the request side. 12.19.1: the home timeline's request params, where the app turns the topic picker's selection into the `topic_ids` variable of every For You request. 12.48.1: the end of the HomeTimeline query's constructor, the For You request (Following is a separate query).
+Topic filters hook the request side. 12.19.1: the home timeline's request params, where the app turns the topic picker's selection into the `topic_ids` variable of every For You request. 12.48.1: the HomeTimeline query's constructor, where it stores `topic_ids`, for the For You request (Following is a separate query).
 
 Debug: `adb logcat -s XFilter` prints the response root and the number of removed entries.
 

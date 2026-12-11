@@ -12,6 +12,8 @@ import app.xfilter.patches.shared.Constants.COMPATIBILITY_X
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 /**
  * The home timeline's request params (com.twitter.home.args.a.g() in 12.19.1), built for every request.
@@ -66,17 +68,19 @@ val topicFilterPatch = patch(
                 )
             }
         } else {
-            // NewX: replace the field once the constructor has set it, so every use of the query sees it.
+            // NewX: change the value the constructor stores, so every use of the query sees it.
+            // No second write to the field: Piko's For You topic patch requires exactly one.
             val topicIds = HomeTimelineQueryToStringFingerprint.instructionMatches.last().fieldReference!!
             HomeTimelineQueryToStringFingerprint.classDef.methods.single { it.name == "<init>" }.apply {
-                // The constructor ends in a straight line, so its locals are free before return-void.
+                val write = instructions.indexOfFirst {
+                    it.opcode == Opcode.IPUT_OBJECT && (it as ReferenceInstruction).reference == topicIds
+                }
+                val ids = getInstruction<TwoRegisterInstruction>(write).registerA
                 addInstructions(
-                    instructions.indexOfLast { it.opcode == Opcode.RETURN_VOID },
+                    write,
                     """
-                        iget-object v0, p0, $topicIds
-                        invoke-static { v0 }, Lapp/xfilter/extension/TopicFilter;->forYouTopicIds(Ljava/util/List;)Ljava/util/List;
-                        move-result-object v0
-                        iput-object v0, p0, $topicIds
+                        invoke-static/range { v$ids .. v$ids }, Lapp/xfilter/extension/TopicFilter;->forYouTopicIds(Ljava/util/List;)Ljava/util/List;
+                        move-result-object v$ids
                     """,
                 )
             }
