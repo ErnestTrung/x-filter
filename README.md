@@ -61,7 +61,7 @@ Debug: `adb logcat -s XFilter` prints the response root and the number of remove
 The "Log requests" patch (12.19.1 only) is for debugging only; leave it out for normal use. It prints every API request URL and the variables of every GraphQL query to logcat, which can contain personal data such as searches.
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0-dev.1](https://github.com/ErnestTrung/x-filter/releases/tag/v1.2.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**3 patches** across **1 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.2.0-dev.2](https://github.com/ErnestTrung/x-filter/releases/tag/v1.2.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**3 patches** across **1 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|

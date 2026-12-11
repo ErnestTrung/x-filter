@@ -1,3 +1,9 @@
+## [1.2.0-dev.2](https://github.com/ErnestTrung/x-filter/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-12-11)
+
+### 🐛 Bug Fixes
+
+* Write topic_ids once in the NewX HomeTimeline query constructor ([d62a5f3](https://github.com/ErnestTrung/x-filter/commit/d62a5f3260ac28a7853aa2ffea8ec02bb1df6e49))
+
 ## [1.2.0-dev.1](https://github.com/ErnestTrung/x-filter/compare/v1.1.0...v1.2.0-dev.1) (2026-12-11)
 
 ### ✨ New Features
